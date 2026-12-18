@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Panel &amp; Ink — Comic &amp; Manhwa Reader Blog Demo</title>
+  <style>
+    :root {
+      --bg: #FAF8F4;
+      --surface: #F2EFE9;
+      --ink: #181615;
+      --muted: #57524C;
+      --accent: #B4432C;
+      --border: rgba(24, 22, 21, 0.12);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(250, 248, 244, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-wrap {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0 16px;
+      height: 56px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      font-family: Georgia, serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+      text-decoration: none;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+    .nav-links {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 40px;
+      padding: 8px 16px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    main {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 28px 16px 64px;
+    }
+    h1, h2, h3 {
+      font-family: Georgia, serif;
+      margin: 0 0 8px;
+      line-height: 1.15;
+    }
+    .hero {
+      padding-bottom: 28px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 32px;
+    }
+    .kicker {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      font-weight: 700;
+      margin: 0 0 8px;
+    }
+    .meta {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin: 0 0 12px;
+    }
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 16px 0 24px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 20px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .reader-strip {
+      max-width: 680px;
+      margin: 24px auto 0;
+      display: none;
+    }
+    .reader-strip.active {
+      display: block;
+    }
+    .panel-box {
+      border: 1px solid var(--ink);
+      padding: 20px;
+      margin-bottom: 16px;
+      border-radius: 10px;
+    }
+    .bubble {
+      background: #fff;
+      color: #181615;
+      border: 2px solid #181615;
+      border-radius: 14px;
+      padding: 10px 14px;
+      margin-top: 12px;
+      font-size: 0.92rem;
+    }
+    footer {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 24px 16px 40px;
+      border-top: 1px solid var(--border);
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-wrap">
+      <a href="#top" class="brand" onclick="showCatalog()">Panel &amp; Ink</a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#series" onclick="showCatalog()">Series</a>
+        <a href="#journal" onclick="showCatalog()">Journal</a>
+      </nav>
+      <button class="btn btn-primary" onclick="openReader('lantern-cartographer')">Start Reading</button>
+    </div>
+  </header>
+
+  <main id="catalog-view">
+    <section class="hero">
+      <p class="kicker">All-Ages Comic &amp; Manhwa Reader Blog</p>
+      <h1>The Lantern Cartographer</h1>
+      <p class="meta">By Mina Seo &amp; Studio Koma · Fantasy · Thursdays</p>
+      <p>Every autumn, apprentice mapmaker Hana charts the drifting cloud-isles before winter winds rearrange the sky. Armed with a brass astrolabe and a storm-proof lantern, she uncovers an older atlas tucked beneath the harbor lighthouse.</p>
+      <button class="btn btn-primary" onclick="openReader('lantern-cartographer')">Read Latest Episode</button>
+    </section>
+
+    <section id="series">
+      <h2>Weekly Series</h2>
+      <div class="filters" id="genre-filters"></div>
+      <div class="grid" id="series-grid"></div>
+    </section>
+
+    <section id="journal" style="margin-top: 48px;">
+      <h2>Studio Dispatches</h2>
+      <div class="grid" id="essay-grid"></div>
+    </section>
+  </main>
+
+  <section id="reader-view" class="reader-strip" aria-label="Vertical strip reader"></section>
+
+  <footer>
+    Panel &amp; Ink Demo · Completely safe all-ages placeholder comics and editorial dispatches.
+  </footer>
+
+  <script>
+    const DATA = {"series":[{"id":"lantern-cartographer","title":"The Lantern Cartographer","creator":"Mina Seo & Studio Koma","genre":"Fantasy","schedule":"Thursdays","synopsis":"Every autumn, apprentice mapmaker Hana charts the drifting cloud-isles before winter winds rearrange the sky. Armed with a brass astrolabe and a storm-proof lantern, she uncovers an older atlas tucked beneath the harbor lighthouse.","episodes":[{"id":"lc-ep-12","number":12,"title":"Driftwood Bearings","publishedAt":"Dec 04, 2026","summary":"Hana calibrates the observatory transit before the morning tide lifts the outer piers.","panels":[{"narration":"At six bells, the upper archipelago always tilts three degrees east.","alt":"High stone observatory silhouette against early morning amber clouds.","bg":"#2A2533","fg":"#F7EBD9","accent":"#E07A48","dialogue":[]},{"narration":"","alt":"Brass pocket compass resting beside rolled parchment charts.","bg":"#F4EDE1","fg":"#231F1D","accent":"#B4432C","dialogue":[{"speaker":"Hana","line":"If the needle settles before noon, the mail brig can still clear Belltower Pass.","align":"left"}]},{"narration":"Below the cliff wall, Pier Four was already rigging canvas for the market convoy.","alt":"Bustling daytime sky-harbor wooden pier with moored airships and stone lighthouse towers.","bg":"#E7EEF2","fg":"#1D242B","accent":"#B4432C","dialogue":[{"speaker":"Harbor Master","line":"All ballast secured! Send the lantern signal when the barometer clears!","align":"right"}]},{"narration":"One amber beacon meant clear wind. Two meant stay anchored until dusk.","alt":"Warm glowing paper lantern swaying softly over twilight cloud ridges.","bg":"#1F2536","fg":"#FAF5EB","accent":"#F2A94B","dialogue":[]}]},{"id":"lc-ep-13","number":13,"title":"The Salt-Ink Ledger","publishedAt":"Dec 11, 2026","summary":"Inside the lighthouse archive, an unsigned margin note points to an unmapped reef.","panels":[{"narration":"The 1912 survey ended abruptly at Latitude Nine.","alt":"Open archival notebook showing hand-drawn island contours and ink measurements.","bg":"#EFE8DA","fg":"#1F1B18","accent":"#9A3412","dialogue":[]},{"narration":"","alt":"Balcony overlook as afternoon clouds part across distant terraced islands.","bg":"#2B3342","fg":"#F8F2E6","accent":"#D97736","dialogue":[{"speaker":"Hana","line":"Look at the handwriting in the margin—that is not Master Rowan’s cipher.","align":"left"},{"speaker":"Taro","line":"It is a tide-table key. Whoever drew this expected the island to return every seventh winter.","align":"right"}]},{"narration":"Beyond the southern mist, a faint ridge caught the last copper ray of sun.","alt":"Golden lantern held aloft against violet dusk clouds.","bg":"#231E29","fg":"#FDF7EC","accent":"#E89B3C","dialogue":[]}]},{"id":"lc-ep-14","number":14,"title":"Beacon Over Pier Four","publishedAt":"Dec 18, 2026","summary":"Season midpoint: Hana lights the signal lantern as the courier skiff casts off into golden dusk.","panels":[{"narration":"Before the first stars appeared, the wind finally turned steady and warm.","alt":"Hana holding her glowing paper lantern on the stone cliff observatory at golden dusk.","bg":"#F7EFE2","fg":"#1D1916","accent":"#B4432C","dialogue":[]},{"narration":"","alt":"Silhouette of the observatory railing overlooking endless cloud banks.","bg":"#2D2736","fg":"#F9F3E8","accent":"#E38A42","dialogue":[{"speaker":"Hana","line":"Bearings logged, compass true. Next stop is the quiet shelf beyond Heron Point.","align":"left"}]},{"narration":"","alt":"Airships moored along the sunlit sky harbor pier ready for departure.","bg":"#E7EEF2","fg":"#1D242B","accent":"#B4432C","dialogue":[{"speaker":"Crew","line":"All lines clear! See you at the winter solstice fair, Hana!","align":"center"}]},{"narration":"To be continued next Thursday in Episode 15: The Heron Shelf.","alt":"Final close-up of brass compass and rolled map tied with twine.","bg":"#EFE6D7","fg":"#1F1B18","accent":"#B4432C","dialogue":[]}]}]},{"id":"seventh-station-tea","title":"Tea Shop at the Seventh Station","creator":"Haru Takahashi","genre":"Slice of Life","schedule":"Sundays","synopsis":"Between platform seven and the viaduct stairs sits a six-stool tea counter open only from dusk until the last local train. Commuters trade rainy-day stories over roasted barley tea and sesame biscuits.","episodes":[{"id":"ss-ep-08","number":8,"title":"Roasted Hojicha & Lost Umbrellas","publishedAt":"Dec 07, 2026","summary":"A forgotten bamboo-handled umbrella sparks an unexpected reunion on Platform 7.","panels":[{"narration":"The 7:15 express always arrived three minutes early when it rained.","alt":"Rain streaks drifting past warm station platform lights.","bg":"#222D3D","fg":"#EDF2F7","accent":"#E6A15C","dialogue":[]},{"narration":"","alt":"Ceramic teapot pouring steaming amber tea into a stoneware cup.","bg":"#F3ECE1","fg":"#231E1B","accent":"#9A3412","dialogue":[{"speaker":"Kenji","line":"Evening, Sora. Same toasted barley blend to thaw out from the wind?","align":"left"},{"speaker":"Sora","line":"Yes please—and did anyone claim that cedar-handled umbrella from Tuesday?","align":"right"}]},{"narration":"Outside, the rails hummed softly while the kettle sang behind the counter.","alt":"Warm wooden tea house counter inside the rainy station while commuters walk past.","bg":"#272E3B","fg":"#F7F1E5","accent":"#E39A4A","dialogue":[]}]},{"id":"ss-ep-09","number":9,"title":"Last Train to Cedar Hill","publishedAt":"Dec 14, 2026","summary":"Closing time rituals, warm ceramic mugs, and a handwritten recipe card tucked by the register.","panels":[{"narration":"By eleven-thirty, only the station clock and the cedar kettle kept time.","alt":"Warm steam rising from two ceramic cups on a cedar counter.","bg":"#F1E9DC","fg":"#211D1A","accent":"#B4432C","dialogue":[]},{"narration":"","alt":"Quiet empty platform illuminated by warm amber station lamps.","bg":"#1F2633","fg":"#F4EFE6","accent":"#E09B4B","dialogue":[{"speaker":"Kenji","line":"See you tomorrow evening, Seventh Station. Rest well.","align":"center"}]}]}]},{"id":"clockwork-botany","title":"Clockwork Botany","creator":"Clara Vance & Lin Wei","genre":"Mystery","schedule":"Tuesdays","synopsis":"When the Royal Glasshouse inherits a locked Wardian case from 1898, apprentice botanist Theo discovers its mechanical brass vents open only in response to specific musical chimes.","episodes":[{"id":"cb-ep-10","number":10,"title":"The Morning Hygrometer","publishedAt":"Dec 09, 2026","summary":"Theo records unusual dew patterns on the silver fern glasshouse roof.","panels":[{"narration":"Glasshouse Wing C always woke twenty minutes before the city clocks chimed seven.","alt":"Arched wrought-iron conservatory doorway bathed in pale sage morning light.","bg":"#E8EDE6","fg":"#1D261F","accent":"#2E5B44","dialogue":[]},{"narration":"","alt":"Detailed botanical study of silver fern fronds beside brass calipers.","bg":"#F2F0E6","fg":"#1E241E","accent":"#785A28","dialogue":[{"speaker":"Theo","line":"Humidity is steady at sixty-four percent... yet the brass clasp shifted overnight.","align":"left"}]},{"narration":"High in the vaulted ribs, a hidden chime answered the morning sun.","alt":"Theo looking up inside the sunlit glasshouse surrounded by ferns and brass globes.","bg":"#EAF0E8","fg":"#1B221D","accent":"#2E5B44","dialogue":[]}]},{"id":"cb-ep-11","number":11,"title":"Seed Vault Key No. 3","publishedAt":"Dec 16, 2026","summary":"Inside the soil drawer lies a tuning fork stamped with the founder’s botanical seal.","panels":[{"narration":"","alt":"Botanical specimen tag and brass tuning fork resting on linen paper.","bg":"#EFECE1","fg":"#1F231E","accent":"#785A28","dialogue":[{"speaker":"Theo","line":"A-440. The lock wasn’t rusted shut—it was waiting for resonance.","align":"left"}]},{"narration":"One soft note echoed across the glasshouse—and the terrarium latch clicked open.","alt":"Conservatory arches glowing in warm noon sunlight.","bg":"#E4ECE3","fg":"#1B241D","accent":"#2E5B44","dialogue":[]}]}]},{"id":"orbit-post-04","title":"Orbit Post No. 4","creator":"Nadia Park","genre":"Sci-Fi","schedule":"Fridays","synopsis":"Two hundred kilometers above Bluewater Colony, postal clerk June sorts handwritten letters, pressed flowers, and sheet music bound for lunar research domes—alongside a very sleepy station cat.","episodes":[{"id":"op-ep-06","number":6,"title":"Citrus Leaves in Zero-G","publishedAt":"Dec 05, 2026","summary":"June tends the station’s miniature calamondin tree before the morning parcel shuttle docks.","panels":[{"narration":"Sunrise happened sixteen times a day at Post Four, so June set her watch by tea breaks.","alt":"Circular spacecraft porthole framing curved blue atmosphere and distant stars.","bg":"#1D293B","fg":"#F4F7FA","accent":"#E08B3E","dialogue":[]},{"narration":"","alt":"Neatly stamped canvas mail satchels floating gently beside sorting cubbies.","bg":"#EFF3F6","fg":"#1D2630","accent":"#2D5A88","dialogue":[{"speaker":"June","line":"Two crates of piano scores for Mare Serenitatis, and one jar of marmalade from Aunt Mae.","align":"left"}]},{"narration":"Every stamp carried a small piece of home across the quiet dark.","alt":"June sketching parcel routes at her desk beside the round window and potted citrus tree.","bg":"#F2F5F8","fg":"#1D242E","accent":"#2D5A88","dialogue":[]}]},{"id":"op-ep-07","number":7,"title":"Postmark: Solstice Orbit","publishedAt":"Dec 12, 2026","summary":"Season 1 Finale: A bundle of holiday postcards arrives from every outpost in the system.","panels":[{"narration":"","alt":"Ribbon-tied bundle of illustrated postcards stamped with orbital seals.","bg":"#EEF2F7","fg":"#1B232D","accent":"#B4432C","dialogue":[{"speaker":"June","line":"Every single station replied—even the comet relay team!","align":"center"}]},{"narration":"End of Season One. Season Two launches Spring 2027.","alt":"Earth horizon glowing softly through the circular station window.","bg":"#192334","fg":"#F5F7FA","accent":"#E08B3E","dialogue":[]}]}]}],"essays":[{"id":"essay-vertical-pacing","kicker":"Craft & Layout","title":"Pacing Silent Panels in Vertical Scroll","subtitle":"Why white space acts as musical rest bars in mobile-first manhwa storytelling.","author":"Mina Seo","publishedAt":"Dec 15, 2026","readTime":"5 min read","paragraphs":["Print comics teach us to read rhythm across a two-page spread: left to right, top to bottom, anchored by the turn of a physical page. Vertical-scroll manhwa replaces the page turn with continuous thumb velocity, asking artists to compose with gravity and cadence rather than grid symmetry.","When drafting The Lantern Cartographer, we test every chapter on a narrow phone viewport before final inking. If a dialogue balloon sits too close to a scenic reveal, the reader’s eye rushes straight past the atmosphere. Giving an establishing panel generous vertical margin creates an effortless pause—no narrator box required.","Our golden rule at Panel & Ink is simple: treat negative space like a quiet measure in chamber music. Let the ink breathe, keep speech bubbles concise, and trust the scroll to carry emotion naturally."]},{"id":"essay-color-scripts","kicker":"Color Theory","title":"Warm Paper & Twilight Color Scripts","subtitle":"Balancing readable night chapters without muddying ink linework on OLED screens.","author":"Haru Takahashi","publishedAt":"Dec 10, 2026","readTime":"4 min read","paragraphs":["Readers frequently catch up on serialized comics late at night on phones and tablets. Pure white gutters can feel harsh in a dim room, yet switching a site to dark mode can flatten artwork painted on cream watercolor paper.","For Tea Shop at the Seventh Station, every twilight scene is anchored in muted slate blues paired with warm amber key lights. Instead of dropping shadows to pure black, we tint shaded areas with cool mineral gray so the reader’s focus stays warmly centered on characters and tea steam.","Inside our web reader, switching between Paper, Warm Sepia, and Ink Dark changes the surrounding gutter cleanly while preserving crisp contrast around every speech balloon."]},{"id":"essay-hand-lettering","kicker":"Typography","title":"Lettering Sound Effects Without Clutter","subtitle":"Designing bilingual-friendly audio cues that blend naturally into quiet slice-of-life scenes.","author":"Clara Vance","publishedAt":"Dec 02, 2026","readTime":"4 min read","paragraphs":["Action comics thrive on bold brush-lettered impacts, yet cozy mysteries and botanical adventures demand a lighter touch. The click of a brass compass or the soft hiss of a kettle belongs inside the scene’s natural perspective.","We keep sound effects to two or three deliberate strokes per episode, matching the angle of nearby architecture or foliage so the eye hears the motion without stumbling over heavy outlines."]}]};
+    let activeGenre = 'All';
+
+    function renderFilters() {
+      const genres = ['All', 'Fantasy', 'Slice of Life', 'Mystery', 'Sci-Fi'];
+      const host = document.getElementById('genre-filters');
+      host.innerHTML = genres.map(function (g) {
+        const cls = g === activeGenre ? 'btn btn-primary' : 'btn';
+        return '<button class="' + cls + '" onclick="setGenre(\'' + g + '\')">' + g + '</button>';
+      }).join('');
+    }
+
+    function setGenre(g) {
+      activeGenre = g;
+      renderFilters();
+      renderSeries();
+    }
+
+    function renderSeries() {
+      const list = DATA.series.filter(function (s) {
+        return activeGenre === 'All' || s.genre === activeGenre;
+      });
+      document.getElementById('series-grid').innerHTML = list.map(function (s) {
+        const latest = s.episodes[s.episodes.length - 1];
+        return '<article class="card">' +
+          '<div><p class="meta">' + s.genre + ' · Ep. ' + latest.number + ' · ' + s.schedule + '</p>' +
+          '<h3>' + s.title + '</h3><p class="meta">' + s.creator + '</p>' +
+          '<p style="font-size:0.9rem;margin:0;">' + s.synopsis + '</p></div>' +
+          '<button class="btn" onclick="openReader(\'' + s.id + '\')">Read Episode ' + latest.number + '</button>' +
+        '</article>';
+      }).join('');
+    }
+
+    function renderEssays() {
+      document.getElementById('essay-grid').innerHTML = DATA.essays.map(function (e) {
+        return '<article class="card">' +
+          '<div><p class="kicker">' + e.kicker + '</p>' +
+          '<h3>' + e.title + '</h3>' +
+          '<p class="meta">' + e.author + ' · ' + e.publishedAt + ' · ' + e.readTime + '</p>' +
+          '<p style="font-size:0.9rem;margin:0;">' + e.subtitle + '</p></div>' +
+          '<p style="font-size:0.86rem;color:#3B3733;margin
